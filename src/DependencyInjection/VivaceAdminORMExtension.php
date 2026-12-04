@@ -3,28 +3,31 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\DoctrineORMAdminBundle\DependencyInjection;
+namespace Vivace\AdminORMBundle\DependencyInjection;
 
-use Sonata\AdminBundle\DependencyInjection\AbstractSonataAdminExtension;
 use Symfony\Component\Config\Definition\Processor;
 use Symfony\Component\Config\FileLocator;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Loader\PhpFileLoader;
 use Symfony\Component\Security\Acl\Model\ObjectIdentityInterface;
+use Vivace\AdminBundle\DependencyInjection\AbstractVivaceAdminExtension;
 
 /**
  * @author Thomas Rabaix <thomas.rabaix@sonata-project.org>
  * @author Michael Williams <michael.williams@funsational.com>
  */
-final class SonataDoctrineORMAdminExtension extends AbstractSonataAdminExtension
+final class VivaceAdminORMExtension extends AbstractVivaceAdminExtension
 {
     public function load(array $configs, ContainerBuilder $container): void
     {
@@ -44,7 +47,7 @@ final class SonataDoctrineORMAdminExtension extends AbstractSonataAdminExtension
         if (isset($bundles['SimpleThingsEntityAuditBundle'])) {
             $loader->load('audit.php');
 
-            $container->setParameter('sonata_doctrine_orm_admin.audit.force', $config['audit']['force']);
+            $container->setParameter('vivace_admin_orm.audit.force', $config['audit']['force']);
         }
 
         if (interface_exists(ObjectIdentityInterface::class)) {
@@ -52,15 +55,15 @@ final class SonataDoctrineORMAdminExtension extends AbstractSonataAdminExtension
             $loader->load('security.php');
         }
 
-        $container->setParameter('sonata_doctrine_orm_admin.entity_manager', $config['entity_manager']);
+        $container->setParameter('vivace_admin_orm.entity_manager', $config['entity_manager']);
 
-        $container->setParameter('sonata_doctrine_orm_admin.templates', $config['templates']);
+        $container->setParameter('vivace_admin_orm.templates', $config['templates']);
 
         // define the templates
-        $container->getDefinition('sonata.admin.builder.orm_list')
+        $container->getDefinition('vivace.admin.builder.orm_list')
             ->replaceArgument(1, $config['templates']['types']['list']);
 
-        $container->getDefinition('sonata.admin.builder.orm_show')
+        $container->getDefinition('vivace.admin.builder.orm_show')
             ->replaceArgument(1, $config['templates']['types']['show']);
     }
 }

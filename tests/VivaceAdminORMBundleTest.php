@@ -3,34 +3,37 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\DoctrineORMAdminBundle\Tests;
+namespace Vivace\AdminORMBundle\Tests;
 
 use PHPUnit\Framework\TestCase;
-use Sonata\DoctrineORMAdminBundle\DependencyInjection\Compiler\AddAuditEntityCompilerPass;
-use Sonata\DoctrineORMAdminBundle\DependencyInjection\Compiler\AddGuesserCompilerPass;
-use Sonata\DoctrineORMAdminBundle\DependencyInjection\Compiler\AddTemplatesCompilerPass;
-use Sonata\DoctrineORMAdminBundle\SonataDoctrineORMAdminBundle;
 use Symfony\Component\DependencyInjection\Compiler\CompilerPassInterface;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
+use Vivace\AdminORMBundle\DependencyInjection\Compiler\AddAuditEntityCompilerPass;
+use Vivace\AdminORMBundle\DependencyInjection\Compiler\AddGuesserCompilerPass;
+use Vivace\AdminORMBundle\DependencyInjection\Compiler\AddTemplatesCompilerPass;
+use Vivace\AdminORMBundle\VivaceAdminORMBundle;
 
 /**
  * @author Marko Kunic <kunicmarko20@gmail.com>
  */
-final class SonataDoctrineORMAdminBundleTest extends TestCase
+final class VivaceAdminORMBundleTest extends TestCase
 {
     public function testBuild(): void
     {
         $containerBuilder = new ContainerBuilder();
 
-        $bundle = new SonataDoctrineORMAdminBundle();
+        $bundle = new VivaceAdminORMBundle();
         $bundle->build($containerBuilder);
 
         static::assertNotNull($this->findCompilerPass($containerBuilder, AddGuesserCompilerPass::class));
